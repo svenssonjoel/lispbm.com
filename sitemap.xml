@@ -199,6 +199,11 @@
 
   <!-- Release Pages -->
   <url>
+    <loc>https://www.lispbm.com/releases/release-0.42.0.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.lispbm.com/releases/release-0.41.0.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="LispBM version 0.42.0 release notes and changelog">
+  <meta name="keywords" content="lispbm, lisp, release, version 0.42.0, changelog">
+  <meta name="author" content="Bo Joel Svensson">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>LispBM 0.42.0 Release</title>
+
+  <!-- SEO Meta Tags -->
+  <link rel="canonical" href="https://www.lispbm.com/releases/release-0.42.0.html">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="LispBM 0.42.0 Release">
+  <meta property="og:description" content="Release notes and changelog for LispBM version 0.42.0">
+  <meta property="og:image" content="https://www.lispbm.com/images/lispbm_llama_small.png">
+  <meta property="og:url" content="https://www.lispbm.com/releases/release-0.42.0.html">
+  <meta property="og:type" content="article">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="../ico/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../ico/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../ico/favicon-16x16.png">
+  <link rel="shortcut icon" href="../ico/favicon.ico">
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <div id="wrapper">
+    <div id="header">
+      <h1>LispBM 0.42.0</h1>
+    </div>
+
+    <div id="content">
+      <p><strong>Released:</strong> Dec 18 2026</p>
+
+      <p>
+        <a href="https://github.com/svenssonjoel/lispBM/releases/tag/0.42.0" target="_blank" rel="noopener noreferrer">
+          View on GitHub →
+        </a>
+      </p>
+
+      <h2>Changelog</h2>
+      <ul>
+      <li>Bytecode: an optional bytecode VM (LBM_USE_BYTECODE). Bytecode is an
+ opaque immutable type made with (bytecode code consts [offset]), and
+ all bytecode is verified when it is created.
+</li>
+      <li>lbmc: an offline compiler from LispBM to bytecode (utils/lbmc), with
+ a command line tool. Output is inline or split (.lisp + .lbc), and
+ compiled functions can be placed in the constant heap.
+</li>
+      <li>bc-compile: on-device compilation of functions to bytecode
+ (LBM_USE_BC_COMPILER), and bc-lite-compile, a small on-device compiler
+ for a subset of LispBM (LBM_USE_BC_LITE).
+</li>
+      <li>Fast path for fundamental operations in the evaluator.
+</li>
+      <li>Reader speedup. Integer literals that do not fit an i are no longer
+ truncated.
+</li>
+      <li>lbm_get_eval_state_requested function.
+</li>
+      <li>Fixed bufget-i32 returning only 28 bits on 32-bit platforms.
+</li>
+      <li>Fixed out of bounds access in bufget and bufset with negative indices.
+</li>
+      <li>Fixed bufset-bits little-endian writing outside the field and
+ bufget-bits big-endian above 56 bits.
+</li>
+      <li>Fixed the reader flags of a @const-start block being lost across a
+ dynamic load (first defun of the block ended up in RAM).
+</li>
+      <li>Fixed crash when moving an empty lisp array to the constant heap, and
+ move-to-flash no longer copies already constant lists.
+</li>
+      <li>Fixed image system silently failing on custom types and defrag mem.
+</li>
+      <li>Fixed flatten of 0 byte bytearrays and unflatten not checking its
+ array allocation.
+</li>
+      <li>Fixed tokenizer leaking a merror as a symbol when allocating an f64
+ failed.
+</li>
+      <li>Fixes to trap in spawn-trap contexts, spawn-trap exit messages when
+ a context kills itself, and spawn reading past its arguments.
+</li>
+      <li>Fixes to environments in recv (non-matching patterns) and match
+ (failing guards).
+</li>
+      <li>Fixes in strmatch (read past end of string), bufcpy (overlapping
+ source and destination), lbm_print_value (string termination),
+ lbm_list_append (nil), rs-encode/rs-decode (writable array required)
+ and dm-alloc (size 0).
+</li>
+      </ul>
+
+      <hr>
+
+      <p>
+        <a href="https://www.lispbm.com/">← Back to LispBM Home</a> |
+        <a href="https://github.com/svenssonjoel/lispBM">GitHub Repository</a>
+      </p>
+    </div>
+
+    <div id="footer">
+      <p>&copy; 2026 Bo Joel Svensson</p>
+    </div>
+  </div>
+</body>
+</html>
